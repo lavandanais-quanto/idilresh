@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Квантовый нумеролог · Гармония чисел</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background-color: #faf3ea; /* светлый бежевый фон */
+      color: #4a3728; /* тёмно-коричневый текст */
+      line-height: 1.5;
+      padding: 0 0 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 480px; /* удобно для мобильных, на десктопе по центру */
+      width: 100%;
+      padding: 0 18px;
+      margin: 0 auto;
+    }
+
+    /* Фото и кнопка */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 24px;
+      margin-bottom: 36px;
+    }
+
+    .photo-wrapper {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: #d9c6b0; /* бежевый акцент */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(90, 60, 40, 0.15);
+      border: 3px solid #b8a28e;
+      margin-bottom: 20px;
+    }
+
+    .photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Заглушка, если фото не загружено — покажем силуэт */
+    .photo-placeholder {
+      font-size: 48px;
+      color: #7a5e4a;
+      opacity: 0.7;
+    }
+
+    .btn-write {
+      display: inline-block;
+      background-color: #8b6f55; /* тёплый коричневый */
+      color: #fef9f2;
+      font-size: 1.4rem;
+      font-weight: 600;
+      padding: 16px 48px;
+      border-radius: 60px;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 16px rgba(110, 70, 40, 0.25);
+      transition: background 0.2s, transform 0.1s;
+      border: 1px solid #a5866b;
+      width: 100%;
+      text-align: center;
+      max-width: 280px;
+    }
+
+    .btn-write:hover,
+    .btn-write:active {
+      background-color: #6f5742;
+      transform: scale(0.98);
+    }
+
+    /* Заголовки разделов */
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: #5b4636;
+      margin-bottom: 18px;
+      letter-spacing: -0.3px;
+      border-left: 5px solid #b3927a;
+      padding-left: 16px;
+    }
+
+    /* Услуги (карточки) */
+    .services-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .service-card {
+      background-color: #f5ede3; /* очень светлый беж */
+      border-radius: 24px;
+      padding: 20px 20px;
+      box-shadow: 0 4px 10px rgba(140, 110, 80, 0.08);
+      border: 1px solid #e3d5c7;
+      transition: box-shadow 0.2s;
+    }
+
+    .service-card:hover {
+      box-shadow: 0 8px 18px rgba(140, 110, 80, 0.12);
+    }
+
+    .service-name {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #4e3a2b;
+      margin-bottom: 6px;
+    }
+
+    .service-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #8b6b4b;
+      margin: 10px 0 6px;
+    }
+
+    .service-desc {
+      font-size: 0.95rem;
+      color: #6c5b4b;
+      opacity: 0.9;
+    }
+
+    /* Отзывы */
+    .reviews {
+      margin-bottom: 48px;
+    }
+
+    .review-item {
+      background: #f5ede3;
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid #e3d5c7;
+      box-shadow: 0 4px 8px rgba(120, 90, 60, 0.05);
+    }
+
+    .review-text {
+      font-style: italic;
+      font-size: 1rem;
+      color: #4a3728;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .review-author {
+      font-weight: 600;
+      color: #7a5e44;
+      font-size: 0.95rem;
+      text-align: right;
+      display: block;
+    }
+
+    /* Контакты */
+    .contacts {
+      background-color: #e8dbcd; /* более насыщенный бежевый */
+      border-radius: 36px;
+      padding: 28px 22px;
+      margin: 20px 0 30px;
+      text-align: center;
+      border: 1px solid #cbb7a4;
+    }
+
+    .contacts h2 {
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: #3f2e21;
+      margin-bottom: 24px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #fffaf3;
+      color: #4f3a2a;
+      text-decoration: none;
+      font-size: 1.25rem;
+      font-weight: 500;
+      padding: 14px 24px;
+      border-radius: 50px;
+      width: 100%;
+      max-width: 320px;
+      transition: background 0.2s, box-shadow 0.2s;
+      border: 1px solid #c2ad98;
+      box-shadow: 0 3px 8px rgba(110, 80, 50, 0.08);
+    }
+
+    .contact-link:hover,
+    .contact-link:active {
+      background: #efe3d7;
+      box-shadow: 0 6px 14px rgba(110, 80, 50, 0.15);
+    }
+
+    .contact-link span {
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    /* Дополнительная приписка */
+    .footer-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #8e7b6a;
+      margin-top: 24px;
+      padding: 0 18px;
+    }
+
+    /* Адаптация для очень маленьких экранов */
+    @media (max-width: 380px) {
+      .btn-write {
+        font-size: 1.2rem;
+        padding: 14px 32px;
+      }
+      .service-price {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Фото + кнопка -->
+    <section class="hero">
+      <div class="photo-wrapper">
+        <!-- Замените ссылку на своё фото. Если фото нет, покажется заглушка -->
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&auto=format&fit=crop&q=80" 
+             alt="Квантовый нумеролог" 
+             style="object-fit: cover;"
+             onerror="this.style.display='none'; this.parentNode.querySelector('.photo-placeholder').style.display='block';">
+        <div class="photo-placeholder" style="display: none;">🧑‍🔮</div>
+      </div>
+      <a href="#contact" class="btn-write">Написать</a>
+    </section>
+
+    <!-- Услуги -->
+    <h2 class="section-title">Услуги и цены</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-name">Квантовый нумерологический разбор</div>
+        <div class="service-price">7 500 ₽</div>
+        <div class="service-desc">Расчёт матрицы судьбы, личных кодов и квантовых вибраций. Подробный PDF-отчёт.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-name">Гармонизация даты рождения</div>
+        <div class="service-price">4 200 ₽</div>
+        <div class="service-desc">Подбор благоприятных чисел, коррекция негативных программ через нумерологические ключи.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-name">Квантовый прогноз на год</div>
+        <div class="service-price">5 800 ₽</div>
+        <div class="service-desc">Персональный календарь энергий, точек роста и периодов затишья.</div>
+      </div>
+    </div>
+
+    <!-- Отзывы -->
+    <h2 class="section-title">Отзывы клиентов</h2>
+    <div class="reviews">
+      <div class="review-item">
+        <div class="review-text">«После разбора я впервые поняла, откуда берутся мои повторяющиеся сценарии. Квантовая нумерология работает мягко, но точно. Рекомендую!»</div>
+        <span class="review-author">— Анна, 34 года</span>
+      </div>
+      <div class="review-item">
+        <div class="review-text">«Очень необычный подход. Цифры заиграли новыми красками. Прогноз на год сбывается на 90%, особенно в части финансов».</div>
+        <span class="review-author">— Дмитрий, 41 год</span>
+      </div>
+      <div class="review-item">
+        <div class="review-text">«Была на консультации по дате рождения. Получила конкретные рекомендации, а не просто общие слова. Атмосфера теплая, всё по делу».</div>
+        <span class="review-author">— Екатерина, 29 лет</span>
+      </div>
+    </div>
+
+    <!-- Контакты -->
+    <div class="contacts" id="contact">
+      <h2>Записаться</h2>
+      <div class="contact-row">
+        <!-- Телефон -->
+        <a href="tel:+79991234567" class="contact-link">
+          <span>📞</span> +7 (999) 123-45-67
+        </a>
+        <!-- Telegram -->
+        <a href="https://t.me/quantum_numerolog" target="_blank" rel="noopener noreferrer" class="contact-link">
+          <span>✈️</span> @quantum_numerolog
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Квантовая нумерология · индивидуальный подход · онлайн-консультации
+    </div>
+  </div>
+</body>
+</html>
